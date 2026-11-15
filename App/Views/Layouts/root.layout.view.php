@@ -27,6 +27,7 @@
         <a href="<?= $link->url('home.index') ?>">Domov</a>
         <a href="<?= $link->url('catalog.index') ?>">Katalóg</a>
         <a href="<?= $link->url('catalog.index') ?>#filtre">Kategórie</a>
+          <a href="<?= $link->url('product.index') ?>">Správa produktov</a>
         <a aria-disabled="true" title="Prihlásenie bude doplnené neskôr">Prihlásiť sa</a>
         <a class="cart-link" aria-disabled="true" title="Košík bude doplnený neskôr">Košík <span class="cart-count">0</span></a>
       </nav>
