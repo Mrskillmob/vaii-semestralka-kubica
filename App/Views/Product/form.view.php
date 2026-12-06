@@ -45,6 +45,10 @@ $isEdit = $product->getId() !== null;
               action="<?= $link->url('product.save') ?>">
 
             <input type="hidden"
+                   name="csrf_token"
+                   value="<?= htmlspecialchars(\App\Auth\Csrf::token()) ?>">
+
+            <input type="hidden"
                    name="id"
                    value="<?= $product->getId() ?? '' ?>">
 

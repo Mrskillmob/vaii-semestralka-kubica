@@ -21,6 +21,7 @@
         <?php endif; ?>
 
         <form method="post" action="<?= $link->url('category.save') ?>" class="category-form">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Auth\Csrf::token()) ?>">
             <input type="hidden" name="id" value="<?= $category->getId() ?>">
             <label for="category-name">Názov</label>
             <input id="category-name" name="name" type="text" maxlength="100" required value="<?= e($category->getName()) ?>" placeholder="Napr. Notebooky">

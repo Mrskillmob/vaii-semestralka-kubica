@@ -6,13 +6,29 @@ use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Auth\UserIdentity;
+use App\Models\Product;
+use App\Auth\Csrf;
 
 /** CRUD kategórií s použitím vstavaného Vaííčko ORM. */
 class CategoryController extends BaseController
 {
+
+    public function authorize(Request $request, string $action): bool
+    {
+        $identity = $this->user->getIdentity();
+
+        return $this->user->isLoggedIn()
+            && $identity instanceof \App\Auth\UserIdentity
+            && $identity->isAdmin();
+    }
+
     public function index(Request $request): Response
     {
-        return $this->html(['categories' => Category::getAll(orderBy: '`id` DESC')]);
+        return $this->html([
+            'categories' => Category::getAll(orderBy: '`id` DESC'),
+            'deleteBlocked' => (int)$request->value('blocked') === 1
+        ]);
     }
 
     public function add(Request $request): Response
@@ -32,6 +48,7 @@ class CategoryController extends BaseController
             throw new HttpException(405);
         }
 
+        Csrf::validate($request);
         $id = (int)$request->post('id');
         $category = $id > 0 ? $this->getCategoryOr404($id) : new Category();
         $name = trim((string)$request->post('name'));
@@ -59,21 +76,43 @@ class CategoryController extends BaseController
         return $this->redirect($this->url('category.index'));
     }
 
+
     public function delete(Request $request): Response
     {
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
-        $category = $this->getCategoryOr404((int)$request->post('id'));
-        $category->delete();
-        return $this->redirect($this->url('category.index'));
-    }
 
+        Csrf::validate($request);
+
+        $category = $this->getCategoryOr404(
+            (int)$request->post('id')
+        );
+
+        $products = Product::getAll(
+            'category_id = ?',
+            [$category->getId()]
+        );
+
+        if (!empty($products)) {
+            return $this->redirect(
+                $this->url('category.index', ['blocked' => 1])
+            );
+        }
+
+        $category->delete();
+
+        return $this->redirect(
+            $this->url('category.index')
+        );
+    }
     private function getCategoryOr404(int $id): Category
     {
         if ($id <= 0 || ($category = Category::getOne($id)) === null) {
             throw new HttpException(404);
         }
+
         return $category;
     }
+
 }

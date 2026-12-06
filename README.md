@@ -171,3 +171,49 @@ Uchováva produkty, ktoré má registrovaný zákazník momentálne vo svojom n�
 - Stránkovanie a pokročilé triedenie produktov.
 - Viacero obrázkov pre jeden produkt.
 - Grafy vývoja objednávok.
+
+## Testovacie používateľské účty
+
+Na overenie autentifikácie a autorizácie sú
+v databáze pripravené nasledujúce testovacie účty:
+
+| Rola | E-mail | Heslo |
+|---|---|---|
+| Administrátor | admin@example.com | Admin123! |
+| Zákazník | customer@example.com | Customer123! |
+
+Pre istotu aj mimo tabulky
+     Admin:      admin@example.com       Admin123!
+     Zákazník:   customer@example.com    Customer123!
+     Uvedené prihlasovacie údaje slúžia výhradne
+na testovanie semestrálneho projektu.
+
+Heslá sú v databáze uložené v hashovanej podobe
+pomocou PHP funkcie `password_hash()`.
+
+## Oprávnenia používateľov
+
+| Funkcionalita | Návštevník | Zákazník | Administrátor |
+|---|---|---|---|
+| Prehliadanie katalógu | Áno | Áno | Áno |
+| Vyhľadávanie a filtrovanie | Áno | Áno | Áno |
+| Správa produktov | Nie | Nie | Áno |
+| Správa kategórií | Nie | Nie | Áno |
+
+Autentifikácia využíva vlastný databázový
+autentifikátor založený na triede
+`SessionAuthenticator` frameworku Vaííčko.
+
+Autorizácia je vykonávaná na strane servera
+prostredníctvom metódy `authorize()` v kontroléroch.
+Neoprávnený používateľ nemôže vykonávať chránené
+operácie ani prostredníctvom priameho zadania URL.
+
+## Zastavenie aplikácie
+
+Na zastavenie kontajnerov bez odstránenia
+databázových údajov použite:
+
+```bash
+docker compose stop
+```

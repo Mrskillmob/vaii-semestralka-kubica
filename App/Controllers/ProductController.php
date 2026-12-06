@@ -8,12 +8,24 @@ use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Auth\UserIdentity;
+use App\Auth\Csrf;
 
 /**
  * CRUD produktov pomocou Vaííčko ORM.
  */
 class ProductController extends BaseController
 {
+
+    public function authorize(Request $request, string $action): bool
+    {
+        $identity = $this->user->getIdentity();
+
+        return $this->user->isLoggedIn()
+            && $identity instanceof \App\Auth\UserIdentity
+            && $identity->isAdmin();
+    }
+
     // Zobrazenie všetkých produktov
     public function index(Request $request): Response
     {
@@ -54,6 +66,7 @@ class ProductController extends BaseController
             throw new HttpException(405);
         }
 
+        Csrf::validate($request);
         $id = (int)$request->post('id');
 
         $product = $id > 0
@@ -156,6 +169,7 @@ class ProductController extends BaseController
             throw new HttpException(405);
         }
 
+        Csrf::validate($request);
         $product = $this->getProductOr404(
             (int)$request->post('id')
         );

@@ -92,6 +92,10 @@ foreach ($categories as $category) {
                                       onsubmit="return confirm('Naozaj odstrániť produkt?');">
 
                                     <input type="hidden"
+                                           name="csrf_token"
+                                           value="<?= htmlspecialchars(\App\Auth\Csrf::token()) ?>">
+
+                                    <input type="hidden"
                                            name="id"
                                            value="<?= $product->getId() ?>">
 
