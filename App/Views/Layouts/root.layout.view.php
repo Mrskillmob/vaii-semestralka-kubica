@@ -37,5 +37,6 @@
   <footer class="site-footer" id="kontakt">
     <div class="container footer-inner"><span>© 2026 ElectroShop · Semestrálny projekt VAII</span><nav aria-label="Pätička"><a href="<?= $link->url('home.index') ?>#o-aplikacii">O aplikácii</a><a href="#kontakt">Kontakt</a><a href="<?= $link->url('home.index') ?>#informacie">Informácie</a></nav></div>
   </footer>
+  <script src="<?= $link->asset('js/catalog.js') ?>" defer></script>
 </body>
 </html>
